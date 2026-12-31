@@ -136,7 +136,17 @@ tools/      jfs_tools: crash sweeps, fuzzer, stress test, benchmarks; make_chart
 tests/      unit_tests.cpp, scripts/*.jfs (demo + regression scripts)
 docs/       DESIGN.md, DEMO_GUIDE.md, VIVA_GUIDE.md
 results/    CSV files and log of the last full test run;   charts/  the figures
+.github/    CI workflows (build, tests, sanitizers), pull-request and issue templates
+CONTRIBUTING.md  branches, commits, reviews, tests, releases     CHANGELOG.md  release notes
 ```
+
+### Repository and workflow
+
+The code lives in Git (`main` plus short-lived topic branches). Every change goes through a pull
+request that needs a green CI run and a review by another member; releases are tags (`v1.0.0` is the
+submitted version). The CI runs three jobs on every push and pull request: `make check-quick`, the
+CMake build with `ctest`, and the AddressSanitizer/UBSan build. Details, branch names and commit
+message format are in `CONTRIBUTING.md`; the changes per version are in `CHANGELOG.md`.
 
 ## 7. Limitations and assumptions (please read)
 
