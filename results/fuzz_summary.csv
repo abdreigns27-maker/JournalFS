@@ -1,0 +1,4 @@
+variant,seeds,operations,succeeded,rejected_correctly,disk_full_errors,power_failures,replayed,discarded,recovered_to_old,recovered_to_new,failures
+"journal, random power failures",40,28000,11632,15377,20,971,443,303,470,501,0
+"journal, no crashes",40,28000,12520,15475,5,0,0,0,0,0,0
+"no journal, no crashes",40,28000,12520,15475,5,0,0,0,0,0,0

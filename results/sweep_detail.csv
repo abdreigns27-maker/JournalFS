@@ -1,0 +1,665 @@
+workload,variant,op,k,write_kind,outcome,consistent
+main,"journal","mkdir /docs",0,"journal descriptor",old state,yes
+main,"journal","mkdir /docs",1,"journal block image",old state,yes
+main,"journal","mkdir /docs",2,"journal block image",old state,yes
+main,"journal","mkdir /docs",3,"journal block image",old state,yes
+main,"journal","mkdir /docs",4,"journal commit record",old state,yes
+main,"journal","mkdir /docs",5,"home: inode table",new state,yes
+main,"journal","mkdir /docs",6,"home: bitmap",new state,yes
+main,"journal","mkdir /docs",7,"home: directory/indirect block",new state,yes
+main,"journal","mkdir /docs",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","mkdir /docs/sub",0,"journal descriptor",old state,yes
+main,"journal","mkdir /docs/sub",1,"journal block image",old state,yes
+main,"journal","mkdir /docs/sub",2,"journal block image",old state,yes
+main,"journal","mkdir /docs/sub",3,"journal block image",old state,yes
+main,"journal","mkdir /docs/sub",4,"journal block image",old state,yes
+main,"journal","mkdir /docs/sub",5,"journal commit record",old state,yes
+main,"journal","mkdir /docs/sub",6,"home: inode table",new state,yes
+main,"journal","mkdir /docs/sub",7,"home: bitmap",new state,yes
+main,"journal","mkdir /docs/sub",8,"home: bitmap",new state,yes
+main,"journal","mkdir /docs/sub",9,"home: directory/indirect block",new state,yes
+main,"journal","mkdir /docs/sub",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","create /docs/empty.txt",0,"journal descriptor",old state,yes
+main,"journal","create /docs/empty.txt",1,"journal block image",old state,yes
+main,"journal","create /docs/empty.txt",2,"journal block image",old state,yes
+main,"journal","create /docs/empty.txt",3,"journal block image",old state,yes
+main,"journal","create /docs/empty.txt",4,"journal commit record",old state,yes
+main,"journal","create /docs/empty.txt",5,"home: inode table",new state,yes
+main,"journal","create /docs/empty.txt",6,"home: bitmap",new state,yes
+main,"journal","create /docs/empty.txt",7,"home: directory/indirect block",new state,yes
+main,"journal","create /docs/empty.txt",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","write /docs/a.txt (23 B)",0,"file data",old state,yes
+main,"journal","write /docs/a.txt (23 B)",1,"journal descriptor",old state,yes
+main,"journal","write /docs/a.txt (23 B)",2,"journal block image",old state,yes
+main,"journal","write /docs/a.txt (23 B)",3,"journal block image",old state,yes
+main,"journal","write /docs/a.txt (23 B)",4,"journal block image",old state,yes
+main,"journal","write /docs/a.txt (23 B)",5,"journal block image",old state,yes
+main,"journal","write /docs/a.txt (23 B)",6,"journal commit record",old state,yes
+main,"journal","write /docs/a.txt (23 B)",7,"home: inode table",new state,yes
+main,"journal","write /docs/a.txt (23 B)",8,"home: bitmap",new state,yes
+main,"journal","write /docs/a.txt (23 B)",9,"home: bitmap",new state,yes
+main,"journal","write /docs/a.txt (23 B)",10,"home: directory/indirect block",new state,yes
+main,"journal","write /docs/a.txt (23 B)",11,"journal superblock (transaction finished)",new state,yes
+main,"journal","write /docs/b.bin (20000 B)",0,"file data",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",1,"file data",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",2,"file data",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",3,"file data",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",4,"file data",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",5,"journal descriptor",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",6,"journal block image",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",7,"journal block image",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",8,"journal block image",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",9,"journal block image",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",10,"journal commit record",old state,yes
+main,"journal","write /docs/b.bin (20000 B)",11,"home: inode table",new state,yes
+main,"journal","write /docs/b.bin (20000 B)",12,"home: bitmap",new state,yes
+main,"journal","write /docs/b.bin (20000 B)",13,"home: bitmap",new state,yes
+main,"journal","write /docs/b.bin (20000 B)",14,"home: directory/indirect block",new state,yes
+main,"journal","write /docs/b.bin (20000 B)",15,"journal superblock (transaction finished)",new state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",0,"file data",old state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",1,"journal descriptor",old state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",2,"journal block image",old state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",3,"journal commit record",old state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",4,"home: inode table",new state,yes
+main,"journal","append /docs/a.txt (100 B, same block)",5,"journal superblock (transaction finished)",new state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",0,"file data",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",1,"file data",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",2,"journal descriptor",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",3,"journal block image",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",4,"journal block image",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",5,"journal commit record",old state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",6,"home: inode table",new state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",7,"home: bitmap",new state,yes
+main,"journal","append /docs/b.bin (3000 B, crosses block)",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",0,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",1,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",2,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",3,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",4,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",5,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",6,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",7,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",8,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",9,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",10,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",11,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",12,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",13,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",14,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",15,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",16,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",17,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",18,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",19,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",20,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",21,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",22,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",23,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",24,"file data",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",25,"journal descriptor",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",26,"journal block image",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",27,"journal block image",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",28,"journal block image",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",29,"journal block image",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",30,"journal block image",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",31,"journal commit record",old state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",32,"home: inode table",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",33,"home: bitmap",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",34,"home: bitmap",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",35,"home: directory/indirect block",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",36,"home: directory/indirect block",new state,yes
+main,"journal","write /big.bin (100000 B, indirect block)",37,"journal superblock (transaction finished)",new state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",0,"file data",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",1,"file data",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",2,"journal descriptor",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",3,"journal block image",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",4,"journal block image",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",5,"journal block image",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",6,"journal commit record",old state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",7,"home: inode table",new state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",8,"home: bitmap",new state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",9,"home: directory/indirect block",new state,yes
+main,"journal","append /big.bin (5000 B, indirect grows)",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",0,"file data",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",1,"file data",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",2,"file data",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",3,"journal descriptor",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",4,"journal block image",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",5,"journal block image",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",6,"journal commit record",old state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",7,"home: inode table",new state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",8,"home: bitmap",new state,yes
+main,"journal","overwrite /docs/a.txt (9000 B, grows)",9,"journal superblock (transaction finished)",new state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",0,"file data",old state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",1,"journal descriptor",old state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",2,"journal block image",old state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",3,"journal block image",old state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",4,"journal commit record",old state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",5,"home: inode table",new state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",6,"home: bitmap",new state,yes
+main,"journal","overwrite /docs/b.bin (10 B, shrinks)",7,"journal superblock (transaction finished)",new state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",0,"journal descriptor",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",1,"journal block image",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",2,"journal block image",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",3,"journal block image",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",4,"journal block image",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",5,"journal commit record",old state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",6,"home: inode table",new state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",7,"home: bitmap",new state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",8,"home: directory/indirect block",new state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",9,"home: directory/indirect block",new state,yes
+main,"journal","rename /docs/a.txt -> /docs/sub/a2.txt",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","rename dir /docs/sub -> /sub2",0,"journal descriptor",old state,yes
+main,"journal","rename dir /docs/sub -> /sub2",1,"journal block image",old state,yes
+main,"journal","rename dir /docs/sub -> /sub2",2,"journal block image",old state,yes
+main,"journal","rename dir /docs/sub -> /sub2",3,"journal block image",old state,yes
+main,"journal","rename dir /docs/sub -> /sub2",4,"journal commit record",old state,yes
+main,"journal","rename dir /docs/sub -> /sub2",5,"home: inode table",new state,yes
+main,"journal","rename dir /docs/sub -> /sub2",6,"home: directory/indirect block",new state,yes
+main,"journal","rename dir /docs/sub -> /sub2",7,"home: directory/indirect block",new state,yes
+main,"journal","rename dir /docs/sub -> /sub2",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","mkdir /sub2/deep",0,"journal descriptor",old state,yes
+main,"journal","mkdir /sub2/deep",1,"journal block image",old state,yes
+main,"journal","mkdir /sub2/deep",2,"journal block image",old state,yes
+main,"journal","mkdir /sub2/deep",3,"journal block image",old state,yes
+main,"journal","mkdir /sub2/deep",4,"journal commit record",old state,yes
+main,"journal","mkdir /sub2/deep",5,"home: inode table",new state,yes
+main,"journal","mkdir /sub2/deep",6,"home: bitmap",new state,yes
+main,"journal","mkdir /sub2/deep",7,"home: directory/indirect block",new state,yes
+main,"journal","mkdir /sub2/deep",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","write /sub2/deep/x (5000 B)",0,"file data",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",1,"file data",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",2,"journal descriptor",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",3,"journal block image",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",4,"journal block image",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",5,"journal block image",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",6,"journal block image",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",7,"journal commit record",old state,yes
+main,"journal","write /sub2/deep/x (5000 B)",8,"home: inode table",new state,yes
+main,"journal","write /sub2/deep/x (5000 B)",9,"home: bitmap",new state,yes
+main,"journal","write /sub2/deep/x (5000 B)",10,"home: bitmap",new state,yes
+main,"journal","write /sub2/deep/x (5000 B)",11,"home: directory/indirect block",new state,yes
+main,"journal","write /sub2/deep/x (5000 B)",12,"journal superblock (transaction finished)",new state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",0,"journal descriptor",old state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",1,"journal block image",old state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",2,"journal block image",old state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",3,"journal commit record",old state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",4,"home: inode table",new state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",5,"home: directory/indirect block",new state,yes
+main,"journal","rename /sub2/deep/x -> /sub2/deep/y",6,"journal superblock (transaction finished)",new state,yes
+main,"journal","remove /big.bin (frees indirect block)",0,"journal descriptor",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",1,"journal block image",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",2,"journal block image",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",3,"journal block image",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",4,"journal block image",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",5,"journal commit record",old state,yes
+main,"journal","remove /big.bin (frees indirect block)",6,"home: inode table",new state,yes
+main,"journal","remove /big.bin (frees indirect block)",7,"home: bitmap",new state,yes
+main,"journal","remove /big.bin (frees indirect block)",8,"home: bitmap",new state,yes
+main,"journal","remove /big.bin (frees indirect block)",9,"home: directory/indirect block",new state,yes
+main,"journal","remove /big.bin (frees indirect block)",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","remove /docs/empty.txt",0,"journal descriptor",old state,yes
+main,"journal","remove /docs/empty.txt",1,"journal block image",old state,yes
+main,"journal","remove /docs/empty.txt",2,"journal block image",old state,yes
+main,"journal","remove /docs/empty.txt",3,"journal block image",old state,yes
+main,"journal","remove /docs/empty.txt",4,"journal commit record",old state,yes
+main,"journal","remove /docs/empty.txt",5,"home: inode table",new state,yes
+main,"journal","remove /docs/empty.txt",6,"home: bitmap",new state,yes
+main,"journal","remove /docs/empty.txt",7,"home: directory/indirect block",new state,yes
+main,"journal","remove /docs/empty.txt",8,"journal superblock (transaction finished)",new state,yes
+main,"journal","remove /sub2/deep/y",0,"journal descriptor",old state,yes
+main,"journal","remove /sub2/deep/y",1,"journal block image",old state,yes
+main,"journal","remove /sub2/deep/y",2,"journal block image",old state,yes
+main,"journal","remove /sub2/deep/y",3,"journal block image",old state,yes
+main,"journal","remove /sub2/deep/y",4,"journal block image",old state,yes
+main,"journal","remove /sub2/deep/y",5,"journal commit record",old state,yes
+main,"journal","remove /sub2/deep/y",6,"home: inode table",new state,yes
+main,"journal","remove /sub2/deep/y",7,"home: bitmap",new state,yes
+main,"journal","remove /sub2/deep/y",8,"home: bitmap",new state,yes
+main,"journal","remove /sub2/deep/y",9,"home: directory/indirect block",new state,yes
+main,"journal","remove /sub2/deep/y",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","rmdir /sub2/deep",0,"journal descriptor",old state,yes
+main,"journal","rmdir /sub2/deep",1,"journal block image",old state,yes
+main,"journal","rmdir /sub2/deep",2,"journal block image",old state,yes
+main,"journal","rmdir /sub2/deep",3,"journal block image",old state,yes
+main,"journal","rmdir /sub2/deep",4,"journal block image",old state,yes
+main,"journal","rmdir /sub2/deep",5,"journal commit record",old state,yes
+main,"journal","rmdir /sub2/deep",6,"home: inode table",new state,yes
+main,"journal","rmdir /sub2/deep",7,"home: bitmap",new state,yes
+main,"journal","rmdir /sub2/deep",8,"home: bitmap",new state,yes
+main,"journal","rmdir /sub2/deep",9,"home: directory/indirect block",new state,yes
+main,"journal","rmdir /sub2/deep",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",0,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",1,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",2,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",3,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",4,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",5,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",6,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",7,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",8,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",9,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",10,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",11,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",12,"file data",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",13,"journal descriptor",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",14,"journal block image",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",15,"journal block image",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",16,"journal block image",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",17,"journal block image",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",18,"journal block image",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",19,"journal commit record",old state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",20,"home: inode table",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",21,"home: bitmap",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",22,"home: bitmap",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",23,"home: directory/indirect block",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",24,"home: directory/indirect block",new state,yes
+main,"journal","write /docs/c.bin (13 blocks, indirect starts)",25,"journal superblock (transaction finished)",new state,yes
+main,"journal","append /docs/c.bin (1 B)",0,"file data",old state,yes
+main,"journal","append /docs/c.bin (1 B)",1,"journal descriptor",old state,yes
+main,"journal","append /docs/c.bin (1 B)",2,"journal block image",old state,yes
+main,"journal","append /docs/c.bin (1 B)",3,"journal block image",old state,yes
+main,"journal","append /docs/c.bin (1 B)",4,"journal commit record",old state,yes
+main,"journal","append /docs/c.bin (1 B)",5,"home: inode table",new state,yes
+main,"journal","append /docs/c.bin (1 B)",6,"home: directory/indirect block",new state,yes
+main,"journal","append /docs/c.bin (1 B)",7,"journal superblock (transaction finished)",new state,yes
+main,"journal","append to missing /docs/new.log (creates)",0,"file data",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",1,"journal descriptor",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",2,"journal block image",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",3,"journal block image",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",4,"journal block image",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",5,"journal block image",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",6,"journal commit record",old state,yes
+main,"journal","append to missing /docs/new.log (creates)",7,"home: inode table",new state,yes
+main,"journal","append to missing /docs/new.log (creates)",8,"home: bitmap",new state,yes
+main,"journal","append to missing /docs/new.log (creates)",9,"home: bitmap",new state,yes
+main,"journal","append to missing /docs/new.log (creates)",10,"home: directory/indirect block",new state,yes
+main,"journal","append to missing /docs/new.log (creates)",11,"journal superblock (transaction finished)",new state,yes
+main,"journal","remove /docs/b.bin",0,"journal descriptor",old state,yes
+main,"journal","remove /docs/b.bin",1,"journal block image",old state,yes
+main,"journal","remove /docs/b.bin",2,"journal block image",old state,yes
+main,"journal","remove /docs/b.bin",3,"journal block image",old state,yes
+main,"journal","remove /docs/b.bin",4,"journal block image",old state,yes
+main,"journal","remove /docs/b.bin",5,"journal commit record",old state,yes
+main,"journal","remove /docs/b.bin",6,"home: inode table",new state,yes
+main,"journal","remove /docs/b.bin",7,"home: bitmap",new state,yes
+main,"journal","remove /docs/b.bin",8,"home: bitmap",new state,yes
+main,"journal","remove /docs/b.bin",9,"home: directory/indirect block",new state,yes
+main,"journal","remove /docs/b.bin",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",0,"journal descriptor",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",1,"journal block image",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",2,"journal block image",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",3,"journal block image",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",4,"journal block image",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",5,"journal commit record",old state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",6,"home: inode table",new state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",7,"home: bitmap",new state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",8,"home: bitmap",new state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",9,"home: directory/indirect block",new state,yes
+main,"journal","remove /sub2/a2.txt (the renamed file)",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","rmdir /sub2",0,"journal descriptor",old state,yes
+main,"journal","rmdir /sub2",1,"journal block image",old state,yes
+main,"journal","rmdir /sub2",2,"journal block image",old state,yes
+main,"journal","rmdir /sub2",3,"journal block image",old state,yes
+main,"journal","rmdir /sub2",4,"journal block image",old state,yes
+main,"journal","rmdir /sub2",5,"journal commit record",old state,yes
+main,"journal","rmdir /sub2",6,"home: inode table",new state,yes
+main,"journal","rmdir /sub2",7,"home: bitmap",new state,yes
+main,"journal","rmdir /sub2",8,"home: bitmap",new state,yes
+main,"journal","rmdir /sub2",9,"home: directory/indirect block",new state,yes
+main,"journal","rmdir /sub2",10,"journal superblock (transaction finished)",new state,yes
+main,"journal","overwrite /docs/c.bin with empty",0,"journal descriptor",old state,yes
+main,"journal","overwrite /docs/c.bin with empty",1,"journal block image",old state,yes
+main,"journal","overwrite /docs/c.bin with empty",2,"journal block image",old state,yes
+main,"journal","overwrite /docs/c.bin with empty",3,"journal commit record",old state,yes
+main,"journal","overwrite /docs/c.bin with empty",4,"home: inode table",new state,yes
+main,"journal","overwrite /docs/c.bin with empty",5,"home: bitmap",new state,yes
+main,"journal","overwrite /docs/c.bin with empty",6,"journal superblock (transaction finished)",new state,yes
+main,"no-journal","mkdir /docs",0,"inode table",old state,yes
+main,"no-journal","mkdir /docs",1,"bitmap",old state,no
+main,"no-journal","mkdir /docs",2,"directory/indirect/data block",old state,no
+main,"no-journal","mkdir /docs/sub",0,"inode table",old state,yes
+main,"no-journal","mkdir /docs/sub",1,"bitmap",old state,no
+main,"no-journal","mkdir /docs/sub",2,"bitmap",old state,no
+main,"no-journal","mkdir /docs/sub",3,"directory/indirect/data block",old state,no
+main,"no-journal","create /docs/empty.txt",0,"inode table",old state,yes
+main,"no-journal","create /docs/empty.txt",1,"bitmap",old state,no
+main,"no-journal","create /docs/empty.txt",2,"directory/indirect/data block",old state,no
+main,"no-journal","write /docs/a.txt (23 B)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/a.txt (23 B)",1,"inode table",old state,yes
+main,"no-journal","write /docs/a.txt (23 B)",2,"bitmap",old state,no
+main,"no-journal","write /docs/a.txt (23 B)",3,"bitmap",old state,no
+main,"no-journal","write /docs/a.txt (23 B)",4,"directory/indirect/data block",old state,no
+main,"no-journal","write /docs/b.bin (20000 B)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",2,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",3,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",4,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",5,"inode table",old state,yes
+main,"no-journal","write /docs/b.bin (20000 B)",6,"bitmap",old state,no
+main,"no-journal","write /docs/b.bin (20000 B)",7,"bitmap",old state,no
+main,"no-journal","write /docs/b.bin (20000 B)",8,"directory/indirect/data block",old state,no
+main,"no-journal","append /docs/a.txt (100 B, same block)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","append /docs/a.txt (100 B, same block)",1,"inode table",old state,yes
+main,"no-journal","append /docs/b.bin (3000 B, crosses block)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","append /docs/b.bin (3000 B, crosses block)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","append /docs/b.bin (3000 B, crosses block)",2,"inode table",old state,yes
+main,"no-journal","append /docs/b.bin (3000 B, crosses block)",3,"bitmap",new state,no
+main,"no-journal","write /big.bin (100000 B, indirect block)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",2,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",3,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",4,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",5,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",6,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",7,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",8,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",9,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",10,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",11,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",12,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",13,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",14,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",15,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",16,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",17,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",18,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",19,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",20,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",21,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",22,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",23,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",24,"directory/indirect/data block",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",25,"inode table",old state,yes
+main,"no-journal","write /big.bin (100000 B, indirect block)",26,"bitmap",old state,no
+main,"no-journal","write /big.bin (100000 B, indirect block)",27,"bitmap",old state,no
+main,"no-journal","write /big.bin (100000 B, indirect block)",28,"directory/indirect/data block",old state,no
+main,"no-journal","write /big.bin (100000 B, indirect block)",29,"directory/indirect/data block",unreadable,no
+main,"no-journal","append /big.bin (5000 B, indirect grows)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","append /big.bin (5000 B, indirect grows)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","append /big.bin (5000 B, indirect grows)",2,"inode table",old state,yes
+main,"no-journal","append /big.bin (5000 B, indirect grows)",3,"bitmap",unreadable,no
+main,"no-journal","append /big.bin (5000 B, indirect grows)",4,"directory/indirect/data block",unreadable,no
+main,"no-journal","overwrite /docs/a.txt (9000 B, grows)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","overwrite /docs/a.txt (9000 B, grows)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","overwrite /docs/a.txt (9000 B, grows)",2,"directory/indirect/data block",old state,yes
+main,"no-journal","overwrite /docs/a.txt (9000 B, grows)",3,"inode table",old state,yes
+main,"no-journal","overwrite /docs/a.txt (9000 B, grows)",4,"bitmap",new state,no
+main,"no-journal","overwrite /docs/b.bin (10 B, shrinks)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","overwrite /docs/b.bin (10 B, shrinks)",1,"inode table",old state,yes
+main,"no-journal","overwrite /docs/b.bin (10 B, shrinks)",2,"bitmap",new state,no
+main,"no-journal","rename /docs/a.txt -> /docs/sub/a2.txt",0,"inode table",old state,yes
+main,"no-journal","rename /docs/a.txt -> /docs/sub/a2.txt",1,"bitmap",unreadable,no
+main,"no-journal","rename /docs/a.txt -> /docs/sub/a2.txt",2,"directory/indirect/data block",unreadable,no
+main,"no-journal","rename /docs/a.txt -> /docs/sub/a2.txt",3,"directory/indirect/data block",unreadable,no
+main,"no-journal","rename dir /docs/sub -> /sub2",0,"inode table",old state,yes
+main,"no-journal","rename dir /docs/sub -> /sub2",1,"directory/indirect/data block",old state,yes
+main,"no-journal","rename dir /docs/sub -> /sub2",2,"directory/indirect/data block",partial state,no
+main,"no-journal","mkdir /sub2/deep",0,"inode table",old state,yes
+main,"no-journal","mkdir /sub2/deep",1,"bitmap",old state,no
+main,"no-journal","mkdir /sub2/deep",2,"directory/indirect/data block",old state,no
+main,"no-journal","write /sub2/deep/x (5000 B)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","write /sub2/deep/x (5000 B)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","write /sub2/deep/x (5000 B)",2,"inode table",old state,yes
+main,"no-journal","write /sub2/deep/x (5000 B)",3,"bitmap",unreadable,no
+main,"no-journal","write /sub2/deep/x (5000 B)",4,"bitmap",unreadable,no
+main,"no-journal","write /sub2/deep/x (5000 B)",5,"directory/indirect/data block",unreadable,no
+main,"no-journal","rename /sub2/deep/x -> /sub2/deep/y",0,"inode table",old state,yes
+main,"no-journal","rename /sub2/deep/x -> /sub2/deep/y",1,"directory/indirect/data block",old state,yes
+main,"no-journal","remove /big.bin (frees indirect block)",0,"inode table",old state,yes
+main,"no-journal","remove /big.bin (frees indirect block)",1,"bitmap",partial state,no
+main,"no-journal","remove /big.bin (frees indirect block)",2,"bitmap",partial state,no
+main,"no-journal","remove /big.bin (frees indirect block)",3,"directory/indirect/data block",partial state,no
+main,"no-journal","remove /docs/empty.txt",0,"inode table",old state,yes
+main,"no-journal","remove /docs/empty.txt",1,"bitmap",old state,no
+main,"no-journal","remove /docs/empty.txt",2,"directory/indirect/data block",old state,no
+main,"no-journal","remove /sub2/deep/y",0,"inode table",old state,yes
+main,"no-journal","remove /sub2/deep/y",1,"bitmap",partial state,no
+main,"no-journal","remove /sub2/deep/y",2,"bitmap",partial state,no
+main,"no-journal","remove /sub2/deep/y",3,"directory/indirect/data block",partial state,no
+main,"no-journal","rmdir /sub2/deep",0,"inode table",old state,yes
+main,"no-journal","rmdir /sub2/deep",1,"bitmap",partial state,no
+main,"no-journal","rmdir /sub2/deep",2,"bitmap",partial state,no
+main,"no-journal","rmdir /sub2/deep",3,"directory/indirect/data block",partial state,no
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",1,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",2,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",3,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",4,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",5,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",6,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",7,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",8,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",9,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",10,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",11,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",12,"directory/indirect/data block",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",13,"inode table",old state,yes
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",14,"bitmap",old state,no
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",15,"bitmap",old state,no
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",16,"directory/indirect/data block",old state,no
+main,"no-journal","write /docs/c.bin (13 blocks, indirect starts)",17,"directory/indirect/data block",unreadable,no
+main,"no-journal","append /docs/c.bin (1 B)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","append /docs/c.bin (1 B)",1,"inode table",old state,yes
+main,"no-journal","append /docs/c.bin (1 B)",2,"directory/indirect/data block",new state,yes
+main,"no-journal","append to missing /docs/new.log (creates)",0,"directory/indirect/data block",old state,yes
+main,"no-journal","append to missing /docs/new.log (creates)",1,"inode table",old state,yes
+main,"no-journal","append to missing /docs/new.log (creates)",2,"bitmap",old state,no
+main,"no-journal","append to missing /docs/new.log (creates)",3,"bitmap",old state,no
+main,"no-journal","append to missing /docs/new.log (creates)",4,"directory/indirect/data block",old state,no
+main,"no-journal","remove /docs/b.bin",0,"inode table",old state,yes
+main,"no-journal","remove /docs/b.bin",1,"bitmap",partial state,no
+main,"no-journal","remove /docs/b.bin",2,"bitmap",partial state,no
+main,"no-journal","remove /docs/b.bin",3,"directory/indirect/data block",partial state,no
+main,"no-journal","remove /sub2/a2.txt (the renamed file)",0,"inode table",old state,yes
+main,"no-journal","remove /sub2/a2.txt (the renamed file)",1,"bitmap",partial state,no
+main,"no-journal","remove /sub2/a2.txt (the renamed file)",2,"bitmap",partial state,no
+main,"no-journal","remove /sub2/a2.txt (the renamed file)",3,"directory/indirect/data block",partial state,no
+main,"no-journal","rmdir /sub2",0,"inode table",old state,yes
+main,"no-journal","rmdir /sub2",1,"bitmap",partial state,no
+main,"no-journal","rmdir /sub2",2,"bitmap",partial state,no
+main,"no-journal","rmdir /sub2",3,"directory/indirect/data block",partial state,no
+main,"no-journal","overwrite /docs/c.bin with empty",0,"inode table",old state,yes
+main,"no-journal","overwrite /docs/c.bin with empty",1,"bitmap",new state,no
+dirgrow,"journal","create /d/f127 (fills the directory block)",0,"journal descriptor",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",1,"journal block image",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",2,"journal block image",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",3,"journal block image",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",4,"journal block image",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",5,"journal commit record",old state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",6,"home: inode table",new state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",7,"home: inode table",new state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",8,"home: bitmap",new state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",9,"home: directory/indirect block",new state,yes
+dirgrow,"journal","create /d/f127 (fills the directory block)",10,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",0,"journal descriptor",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",1,"journal block image",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",2,"journal block image",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",3,"journal block image",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",4,"journal block image",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",5,"journal block image",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",6,"journal commit record",old state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",7,"home: inode table",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",8,"home: inode table",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",9,"home: bitmap",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",10,"home: bitmap",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",11,"home: directory/indirect block",new state,yes
+dirgrow,"journal","create /d/f128 (directory grows by a block)",12,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","remove /d/f5",0,"journal descriptor",old state,yes
+dirgrow,"journal","remove /d/f5",1,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f5",2,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f5",3,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f5",4,"journal commit record",old state,yes
+dirgrow,"journal","remove /d/f5",5,"home: inode table",new state,yes
+dirgrow,"journal","remove /d/f5",6,"home: bitmap",new state,yes
+dirgrow,"journal","remove /d/f5",7,"home: directory/indirect block",new state,yes
+dirgrow,"journal","remove /d/f5",8,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",0,"file data",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",1,"file data",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",2,"journal descriptor",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",3,"journal block image",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",4,"journal block image",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",5,"journal block image",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",6,"journal block image",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",7,"journal commit record",old state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",8,"home: inode table",new state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",9,"home: bitmap",new state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",10,"home: bitmap",new state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",11,"home: directory/indirect block",new state,yes
+dirgrow,"journal","write /d/g (reuses the freed slot)",12,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",0,"journal descriptor",old state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",1,"journal block image",old state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",2,"journal block image",old state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",3,"journal commit record",old state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",4,"home: inode table",new state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",5,"home: directory/indirect block",new state,yes
+dirgrow,"journal","rename /d/f128 -> /d/h",6,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","mkdir /d2",0,"journal descriptor",old state,yes
+dirgrow,"journal","mkdir /d2",1,"journal block image",old state,yes
+dirgrow,"journal","mkdir /d2",2,"journal block image",old state,yes
+dirgrow,"journal","mkdir /d2",3,"journal block image",old state,yes
+dirgrow,"journal","mkdir /d2",4,"journal block image",old state,yes
+dirgrow,"journal","mkdir /d2",5,"journal commit record",old state,yes
+dirgrow,"journal","mkdir /d2",6,"home: inode table",new state,yes
+dirgrow,"journal","mkdir /d2",7,"home: inode table",new state,yes
+dirgrow,"journal","mkdir /d2",8,"home: bitmap",new state,yes
+dirgrow,"journal","mkdir /d2",9,"home: directory/indirect block",new state,yes
+dirgrow,"journal","mkdir /d2",10,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",0,"journal descriptor",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",1,"journal block image",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",2,"journal block image",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",3,"journal block image",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",4,"journal block image",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",5,"journal block image",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",6,"journal commit record",old state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",7,"home: inode table",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",8,"home: inode table",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",9,"home: bitmap",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",10,"home: directory/indirect block",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",11,"home: directory/indirect block",new state,yes
+dirgrow,"journal","rename /d/g -> /d2/g",12,"journal superblock (transaction finished)",new state,yes
+dirgrow,"journal","remove /d/f0",0,"journal descriptor",old state,yes
+dirgrow,"journal","remove /d/f0",1,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f0",2,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f0",3,"journal block image",old state,yes
+dirgrow,"journal","remove /d/f0",4,"journal commit record",old state,yes
+dirgrow,"journal","remove /d/f0",5,"home: inode table",new state,yes
+dirgrow,"journal","remove /d/f0",6,"home: bitmap",new state,yes
+dirgrow,"journal","remove /d/f0",7,"home: directory/indirect block",new state,yes
+dirgrow,"journal","remove /d/f0",8,"journal superblock (transaction finished)",new state,yes
+dirgrow,"no-journal","create /d/f127 (fills the directory block)",0,"inode table",old state,yes
+dirgrow,"no-journal","create /d/f127 (fills the directory block)",1,"inode table",old state,yes
+dirgrow,"no-journal","create /d/f127 (fills the directory block)",2,"bitmap",old state,no
+dirgrow,"no-journal","create /d/f127 (fills the directory block)",3,"directory/indirect/data block",old state,no
+dirgrow,"no-journal","create /d/f128 (directory grows by a block)",0,"inode table",old state,yes
+dirgrow,"no-journal","create /d/f128 (directory grows by a block)",1,"inode table",old state,no
+dirgrow,"no-journal","create /d/f128 (directory grows by a block)",2,"bitmap",old state,no
+dirgrow,"no-journal","create /d/f128 (directory grows by a block)",3,"bitmap",old state,no
+dirgrow,"no-journal","create /d/f128 (directory grows by a block)",4,"directory/indirect/data block",old state,no
+dirgrow,"no-journal","remove /d/f5",0,"inode table",old state,yes
+dirgrow,"no-journal","remove /d/f5",1,"bitmap",old state,no
+dirgrow,"no-journal","remove /d/f5",2,"directory/indirect/data block",old state,no
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",0,"directory/indirect/data block",old state,yes
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",1,"directory/indirect/data block",old state,yes
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",2,"inode table",old state,yes
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",3,"bitmap",old state,no
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",4,"bitmap",old state,no
+dirgrow,"no-journal","write /d/g (reuses the freed slot)",5,"directory/indirect/data block",old state,no
+dirgrow,"no-journal","rename /d/f128 -> /d/h",0,"inode table",old state,yes
+dirgrow,"no-journal","rename /d/f128 -> /d/h",1,"directory/indirect/data block",old state,yes
+dirgrow,"no-journal","mkdir /d2",0,"inode table",old state,yes
+dirgrow,"no-journal","mkdir /d2",1,"inode table",old state,yes
+dirgrow,"no-journal","mkdir /d2",2,"bitmap",old state,no
+dirgrow,"no-journal","mkdir /d2",3,"directory/indirect/data block",old state,no
+dirgrow,"no-journal","rename /d/g -> /d2/g",0,"inode table",old state,yes
+dirgrow,"no-journal","rename /d/g -> /d2/g",1,"inode table",old state,yes
+dirgrow,"no-journal","rename /d/g -> /d2/g",2,"bitmap",old state,no
+dirgrow,"no-journal","rename /d/g -> /d2/g",3,"directory/indirect/data block",old state,yes
+dirgrow,"no-journal","rename /d/g -> /d2/g",4,"directory/indirect/data block",partial state,no
+dirgrow,"no-journal","remove /d/f0",0,"inode table",old state,yes
+dirgrow,"no-journal","remove /d/f0",1,"bitmap",old state,no
+dirgrow,"no-journal","remove /d/f0",2,"directory/indirect/data block",old state,no
+nearfull,"journal","write /fits (8 blocks)",0,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",1,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",2,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",3,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",4,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",5,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",6,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",7,"file data",old state,yes
+nearfull,"journal","write /fits (8 blocks)",8,"journal descriptor",old state,yes
+nearfull,"journal","write /fits (8 blocks)",9,"journal block image",old state,yes
+nearfull,"journal","write /fits (8 blocks)",10,"journal block image",old state,yes
+nearfull,"journal","write /fits (8 blocks)",11,"journal block image",old state,yes
+nearfull,"journal","write /fits (8 blocks)",12,"journal block image",old state,yes
+nearfull,"journal","write /fits (8 blocks)",13,"journal commit record",old state,yes
+nearfull,"journal","write /fits (8 blocks)",14,"home: inode table",new state,yes
+nearfull,"journal","write /fits (8 blocks)",15,"home: bitmap",new state,yes
+nearfull,"journal","write /fits (8 blocks)",16,"home: bitmap",new state,yes
+nearfull,"journal","write /fits (8 blocks)",17,"home: directory/indirect block",new state,yes
+nearfull,"journal","write /fits (8 blocks)",18,"journal superblock (transaction finished)",new state,yes
+nearfull,"journal","remove /fill0",0,"journal descriptor",old state,yes
+nearfull,"journal","remove /fill0",1,"journal block image",old state,yes
+nearfull,"journal","remove /fill0",2,"journal block image",old state,yes
+nearfull,"journal","remove /fill0",3,"journal block image",old state,yes
+nearfull,"journal","remove /fill0",4,"journal block image",old state,yes
+nearfull,"journal","remove /fill0",5,"journal commit record",old state,yes
+nearfull,"journal","remove /fill0",6,"home: inode table",new state,yes
+nearfull,"journal","remove /fill0",7,"home: bitmap",new state,yes
+nearfull,"journal","remove /fill0",8,"home: bitmap",new state,yes
+nearfull,"journal","remove /fill0",9,"home: directory/indirect block",new state,yes
+nearfull,"journal","remove /fill0",10,"journal superblock (transaction finished)",new state,yes
+nearfull,"journal","write /toobig (now fits)",0,"file data",old state,yes
+nearfull,"journal","write /toobig (now fits)",1,"file data",old state,yes
+nearfull,"journal","write /toobig (now fits)",2,"file data",old state,yes
+nearfull,"journal","write /toobig (now fits)",3,"file data",old state,yes
+nearfull,"journal","write /toobig (now fits)",4,"file data",old state,yes
+nearfull,"journal","write /toobig (now fits)",5,"journal descriptor",old state,yes
+nearfull,"journal","write /toobig (now fits)",6,"journal block image",old state,yes
+nearfull,"journal","write /toobig (now fits)",7,"journal block image",old state,yes
+nearfull,"journal","write /toobig (now fits)",8,"journal block image",old state,yes
+nearfull,"journal","write /toobig (now fits)",9,"journal block image",old state,yes
+nearfull,"journal","write /toobig (now fits)",10,"journal commit record",old state,yes
+nearfull,"journal","write /toobig (now fits)",11,"home: inode table",new state,yes
+nearfull,"journal","write /toobig (now fits)",12,"home: bitmap",new state,yes
+nearfull,"journal","write /toobig (now fits)",13,"home: bitmap",new state,yes
+nearfull,"journal","write /toobig (now fits)",14,"home: directory/indirect block",new state,yes
+nearfull,"journal","write /toobig (now fits)",15,"journal superblock (transaction finished)",new state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",0,"file data",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",1,"file data",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",2,"journal descriptor",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",3,"journal block image",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",4,"journal block image",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",5,"journal commit record",old state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",6,"home: inode table",new state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",7,"home: bitmap",new state,yes
+nearfull,"journal","overwrite /fits (copy-on-write needs free space)",8,"journal superblock (transaction finished)",new state,yes
+nearfull,"no-journal","write /fits (8 blocks)",0,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",1,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",2,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",3,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",4,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",5,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",6,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",7,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",8,"inode table",old state,yes
+nearfull,"no-journal","write /fits (8 blocks)",9,"bitmap",old state,no
+nearfull,"no-journal","write /fits (8 blocks)",10,"bitmap",old state,no
+nearfull,"no-journal","write /fits (8 blocks)",11,"directory/indirect/data block",old state,no
+nearfull,"no-journal","remove /fill0",0,"inode table",old state,yes
+nearfull,"no-journal","remove /fill0",1,"bitmap",partial state,no
+nearfull,"no-journal","remove /fill0",2,"bitmap",partial state,no
+nearfull,"no-journal","remove /fill0",3,"directory/indirect/data block",partial state,no
+nearfull,"no-journal","write /toobig (now fits)",0,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",1,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",2,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",3,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",4,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",5,"inode table",old state,yes
+nearfull,"no-journal","write /toobig (now fits)",6,"bitmap",old state,no
+nearfull,"no-journal","write /toobig (now fits)",7,"bitmap",old state,no
+nearfull,"no-journal","write /toobig (now fits)",8,"directory/indirect/data block",old state,no
+nearfull,"no-journal","overwrite /fits (copy-on-write needs free space)",0,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","overwrite /fits (copy-on-write needs free space)",1,"directory/indirect/data block",old state,yes
+nearfull,"no-journal","overwrite /fits (copy-on-write needs free space)",2,"inode table",old state,yes
+nearfull,"no-journal","overwrite /fits (copy-on-write needs free space)",3,"bitmap",new state,no

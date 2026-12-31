@@ -1,0 +1,17 @@
+script,journal,no_journal
+01_basic_operations.jfs,pass (8 checks),pass (8 checks)
+02_large_files.jfs,pass (10 checks),pass (10 checks)
+03_errors_leave_no_trace.jfs,pass (14 checks),pass (14 checks)
+04_disk_full_is_atomic.jfs,pass (8 checks),pass (8 checks)
+05_crash_before_commit.jfs,pass (10 checks),n/a
+06_crash_after_commit.jfs,pass (17 checks),n/a
+07_every_operation_is_atomic.jfs,pass (15 checks),n/a
+08_large_write_is_atomic.jfs,pass (8 checks),n/a
+09_torn_writes.jfs,pass (13 checks),n/a
+10_crash_during_recovery.jfs,pass (8 checks),n/a
+11_write_barriers_matter.jfs,pass (6 checks),n/a
+12_same_crash_with_and_without_journal.jfs,pass (4 checks),pass (7 checks)
+13_no_journal_damage_catalogue.jfs,n/a,pass (8 checks)
+14_fsck_finds_and_repairs.jfs,pass (1 checks),pass (11 checks)
+15_inspect_the_journal.jfs,pass (3 checks),n/a
+16_snapshot_and_replay.jfs,pass (14 checks),n/a

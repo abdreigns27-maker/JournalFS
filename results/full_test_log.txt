@@ -1,0 +1,101 @@
+
+==================== scripts ====================
+
+SCRIPTS
+  01_basic_operations.jfs                       journal: pass (8 checks)    no journal: pass (8 checks)
+  02_large_files.jfs                            journal: pass (10 checks)   no journal: pass (10 checks)
+  03_errors_leave_no_trace.jfs                  journal: pass (14 checks)   no journal: pass (14 checks)
+  04_disk_full_is_atomic.jfs                    journal: pass (8 checks)    no journal: pass (8 checks)
+  05_crash_before_commit.jfs                    journal: pass (10 checks)   no journal: n/a
+  06_crash_after_commit.jfs                     journal: pass (17 checks)   no journal: n/a
+  07_every_operation_is_atomic.jfs              journal: pass (15 checks)   no journal: n/a
+  08_large_write_is_atomic.jfs                  journal: pass (8 checks)    no journal: n/a
+  09_torn_writes.jfs                            journal: pass (13 checks)   no journal: n/a
+  10_crash_during_recovery.jfs                  journal: pass (8 checks)    no journal: n/a
+  11_write_barriers_matter.jfs                  journal: pass (6 checks)    no journal: n/a
+  12_same_crash_with_and_without_journal.jfs    journal: pass (4 checks)    no journal: pass (7 checks)
+  13_no_journal_damage_catalogue.jfs            journal: n/a                no journal: pass (8 checks)
+  14_fsck_finds_and_repairs.jfs                 journal: pass (1 checks)    no journal: pass (11 checks)
+  15_inspect_the_journal.jfs                    journal: pass (3 checks)    no journal: n/a
+  16_snapshot_and_replay.jfs                    journal: pass (14 checks)   no journal: n/a
+SCRIPTS RESULT: PASS
+
+==================== crash sweeps ====================
+
+CRASH SWEEP RESULTS
+-------------------
+
+journal:
+  crash-before-write-k  457 crashes: 457 consistent and atomic, 0 inconsistent, 0 partial, 0 unreadable
+  torn-write-k          3199 crashes: 3199 consistent and atomic, 0 inconsistent, 0 partial, 0 unreadable
+  named-crash-point     273 crashes: 273 consistent and atomic, 0 inconsistent, 0 partial, 0 unreadable
+  reorder-subsets       1828 crashes: 1828 consistent and atomic, 0 inconsistent, 0 partial, 0 unreadable
+
+no-journal:
+  crash-before-write-k  207 crashes: 121 consistent and atomic, 86 inconsistent, 23 partial, 10 unreadable; fsck -r repaired 86/86
+  torn-write-k          1449 crashes: 836 consistent and atomic, 613 inconsistent, 161 partial, 78 unreadable; fsck -r repaired 613/613
+  named-crash-point     117 crashes: 55 consistent and atomic, 62 inconsistent, 14 partial, 6 unreadable; fsck -r repaired 62/62
+  reorder-subsets       828 crashes: 593 consistent and atomic, 233 inconsistent, 53 partial, 21 unreadable; fsck -r repaired 233/233
+
+journal, barriers OFF (negative control):
+  reorder-subsets       1828 crashes: 1475 consistent and atomic, 337 inconsistent, 100 partial, 25 unreadable; fsck -r repaired 337/337
+
+monotonicity violations: 0, atomic-failure violations: 0, harness errors: 0
+SWEEP RESULT: PASS - with the journal every crash recovered to the old or the new state, and fsck agreed
+
+==================== crash during recovery ====================
+
+CRASH-DURING-RECOVERY SWEEP
+  3002 scenarios (1211 with a third failure inside the second recovery), 154 first crashes needed a journal replay
+  3002 recovered to the old or the new state with a perfectly consistent file system
+RECOVERY SWEEP RESULT: PASS
+
+==================== fuzz ====================
+
+FUZZ (journal, random power failures): 40 seeds x 700 operations
+  28000 operations: 11632 succeeded, 15377 correctly rejected, 20 disk-full errors (state unchanged)
+  971 power failures: 443 recoveries replayed a transaction, 303 discarded one; 470 ended in the old state, 501 in the new state
+
+FUZZ (journal, no crashes): 40 seeds x 700 operations
+  28000 operations: 12520 succeeded, 15475 correctly rejected, 5 disk-full errors (state unchanged)
+
+FUZZ (no journal, no crashes): 40 seeds x 700 operations
+  28000 operations: 12520 succeeded, 15475 correctly rejected, 5 disk-full errors (state unchanged)
+FUZZ RESULT: PASS
+
+==================== stress ====================
+
+STRESS: 4 threads, 2400 operations in 162.6 ms (1014 succeeded, 1386 correctly rejected, 0 disk-full)
+STRESS RESULT: PASS - every subtree matches its model, fsck clean
+
+==================== benchmarks ====================
+
+BENCHMARK A - cost of one operation (disk image in a real file)
+  operation                    writes/op  writes/op (nj)   barriers/op       ms/op    ms/op (nj)
+  mkdir                             10.7             3.9           4.0       0.055         0.007
+  create empty file                 11.0             4.0           4.0       0.061         0.011
+  write 1 KB file                   14.0             6.0           4.0       0.080         0.021
+  write 64 KB file                  31.0            22.0           4.0       0.222         0.153
+  append 4 KB to a log              10.0             4.0           4.0       0.065         0.025
+  overwrite 1 KB file                8.0             3.0           4.0       0.046         0.015
+  rename                             7.0             2.0           4.0       0.054         0.023
+  remove file                       13.0             5.0           4.0       0.079         0.021
+  read 1 KB file                     0.0             0.0           0.0       0.004         0.004
+
+BENCHMARK B - recovery after a crash: journal replay vs a full fsck scan
+  blocks    size MB   files     clean mount ms  journal replay ms fsck ms       fsck -r ms      
+  2048      8         170       0.00            0.06              0.2           0.4             
+  4096      16        341       0.00            0.06              0.4           0.9             
+  8192      32        682       0.00            0.06              0.9           1.9             
+  16384     64        1365      0.01            0.06              1.7           3.8             
+  32768     128       2730      0.01            0.06              3.5           7.7             
+  65536     256       5461      0.01            0.06              7.4           16.4            
+
+==================== SUMMARY ====================
+  PASS  scripts (0.1 s)
+  PASS  crash sweeps (8.6 s)
+  PASS  crash during recovery (2.3 s)
+  PASS  fuzz (14.6 s)
+  PASS  stress (0.2 s)
+  PASS  benchmarks (3.6 s)
+ALL TEST STAGES PASSED

@@ -1,0 +1,40 @@
+workload,op,writes_in_journal_mode,first_write_index_with_new_state
+main,"mkdir /docs",9,5
+main,"mkdir /docs/sub",11,6
+main,"create /docs/empty.txt",9,5
+main,"write /docs/a.txt (23 B)",12,7
+main,"write /docs/b.bin (20000 B)",16,11
+main,"append /docs/a.txt (100 B, same block)",6,4
+main,"append /docs/b.bin (3000 B, crosses block)",9,6
+main,"write /big.bin (100000 B, indirect block)",38,32
+main,"append /big.bin (5000 B, indirect grows)",11,7
+main,"overwrite /docs/a.txt (9000 B, grows)",10,7
+main,"overwrite /docs/b.bin (10 B, shrinks)",8,5
+main,"rename /docs/a.txt -> /docs/sub/a2.txt",11,6
+main,"rename dir /docs/sub -> /sub2",9,5
+main,"mkdir /sub2/deep",9,5
+main,"write /sub2/deep/x (5000 B)",13,8
+main,"rename /sub2/deep/x -> /sub2/deep/y",7,4
+main,"remove /big.bin (frees indirect block)",11,6
+main,"remove /docs/empty.txt",9,5
+main,"remove /sub2/deep/y",11,6
+main,"rmdir /sub2/deep",11,6
+main,"write /docs/c.bin (13 blocks, indirect starts)",26,20
+main,"append /docs/c.bin (1 B)",8,5
+main,"append to missing /docs/new.log (creates)",12,7
+main,"remove /docs/b.bin",11,6
+main,"remove /sub2/a2.txt (the renamed file)",11,6
+main,"rmdir /sub2",11,6
+main,"overwrite /docs/c.bin with empty",7,4
+dirgrow,"create /d/f127 (fills the directory block)",11,6
+dirgrow,"create /d/f128 (directory grows by a block)",13,7
+dirgrow,"remove /d/f5",9,5
+dirgrow,"write /d/g (reuses the freed slot)",13,8
+dirgrow,"rename /d/f128 -> /d/h",7,4
+dirgrow,"mkdir /d2",11,6
+dirgrow,"rename /d/g -> /d2/g",13,7
+dirgrow,"remove /d/f0",9,5
+nearfull,"write /fits (8 blocks)",19,14
+nearfull,"remove /fill0",11,6
+nearfull,"write /toobig (now fits)",16,11
+nearfull,"overwrite /fits (copy-on-write needs free space)",9,6
