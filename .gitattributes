@@ -1,0 +1,5 @@
+# Let Git normalise line endings; keep Windows batch files as CRLF.
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.exe binary

@@ -1,0 +1,23 @@
+# build output
+build/
+build-*/
+cmake-build-*/
+
+# disk images and scratch files made by the shell and the scripts
+*.img
+*.snap
+
+# local experiment output (results/ holds the committed run quoted in the report)
+results_demo/
+results_local/
+
+# prebuilt Windows programs are release assets, not source
+windows/*.exe
+
+# editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+__pycache__/
