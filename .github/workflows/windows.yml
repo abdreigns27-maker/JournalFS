@@ -1,0 +1,26 @@
+# Manual workflow: builds with MSYS2 / MinGW-w64 (POSIX threads) and runs the quick suite.
+# It is started by hand from the Actions tab ("Run workflow") because it has not been run yet;
+# the project's measured results come from the Linux jobs in ci.yml.
+name: Windows build (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mingw:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+      - name: Build
+        run: make -j4
+      - name: Unit tests, scenario scripts and quick crash sweeps
+        run: make check-quick
