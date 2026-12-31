@@ -1,0 +1,23 @@
+# 04 - Running out of space fails the operation cleanly (nothing half done).
+# A rewrite is copy-on-write, so replacing a big file needs room for the new
+# copy; when there is none the old content must remain intact.
+mount
+repeat 7 genfile /fill%d 1000000 5
+df
+echo --- not enough room for another large file ---
+expect error genfile /toolarge 1500000 6
+expect missing /toolarge
+echo --- replacing a large file also needs room for the new copy ---
+expect error genfile /fill0 1500000 7
+expect size /fill0 1000000
+echo --- free some space and try again ---
+rm /fill1 /fill2
+genfile /toolarge 1500000 6
+expect size /toolarge 1500000
+umount
+mount
+expect size /toolarge 1500000
+expect size /fill0 1000000
+umount
+fsck
+expect fsck pristine

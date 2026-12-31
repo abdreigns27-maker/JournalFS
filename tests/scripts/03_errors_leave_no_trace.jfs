@@ -1,0 +1,22 @@
+# 03 - Operations that are refused must leave the file system untouched.
+mount
+mkdir /a
+write /a/f.txt data
+echo --- each of these has to fail ---
+expect error mkdir /a
+expect error mkdir /missing/dir
+expect error write /missing/f.txt x
+expect error cat /nothing
+expect error rm /a
+expect error rmdir /a
+expect error rmdir /a/f.txt
+expect error mv /a /a/inside
+expect error mv /nothing /elsewhere
+expect error write /a/this-name-is-much-too-long-for-a-directory-entry x
+expect error mkdir /a/f.txt/child
+echo --- the original data is untouched ---
+expect content /a/f.txt data
+expect count / 2
+umount
+fsck
+expect fsck pristine

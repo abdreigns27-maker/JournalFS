@@ -1,0 +1,33 @@
+# 10 - Power fails again while the system is recovering from the first failure.
+# Replaying a transaction is idempotent: it can be interrupted any number of
+# times and simply started again, and the result is always the same.
+[journal] mount
+[journal] mkdir /docs
+[journal] umount
+[journal] mount
+[journal] echo --- first failure: committed but not checkpointed ---
+[journal] crash at journal_after_commit
+[journal] write /docs/a.txt survives three failures
+[journal] expect crashed
+[journal] echo --- second failure: during the replay, after the inode blocks ---
+[journal] crash at home_after_inodes
+[journal] mount
+[journal] expect crashed
+[journal] echo --- third failure: during the next replay, after the bitmaps ---
+[journal] crash at home_after_bitmaps
+[journal] mount
+[journal] expect crashed
+[journal] echo --- fourth failure: a torn block during the replay ---
+[journal] crash torn 2 11110000
+[journal] mount
+[journal] expect crashed
+[journal] echo --- finally power stays on ---
+[journal] crash off
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/a.txt survives three failures
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] mount
+[journal] expect recovery clean

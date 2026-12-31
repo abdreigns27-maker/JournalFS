@@ -1,0 +1,40 @@
+# 11 - Why the journal needs write barriers.
+# Disks cache writes and may complete them in any order. The 'reorder' model
+# keeps a random subset of the writes issued since the last barrier when power
+# fails. With barriers the commit protocol survives; with barriers disabled the
+# same failure (same seed, same moment) leaves a damaged file system, because
+# the journal superblock can reach the disk before the blocks it describes.
+[journal] echo === with write barriers ===
+[journal] mount
+[journal] mkdir /docs
+[journal] write /docs/a.txt first file contents
+[journal] umount
+[journal] mount
+[journal] crash reorder 1 random
+[journal] crash after 9
+[journal] write /docs/b.txt second file contents
+[journal] expect crashed
+[journal] mount
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === the same failure with barriers disabled ===
+[journal] mkfs
+[journal] mount --no-barriers
+[journal] mkdir /docs
+[journal] write /docs/a.txt first file contents
+[journal] umount
+[journal] mount --no-barriers
+[journal] crash reorder 1 random
+[journal] crash after 9
+[journal] write /docs/b.txt second file contents
+[journal] expect crashed
+[journal] mount
+[journal] umount
+[journal] fsck
+[journal] expect fsck dirty
+[journal] expect fsck code ORPHAN
+[journal] echo --- fsck -r repairs it ---
+[journal] fsck -r
+[journal] fsck
+[journal] expect fsck pristine

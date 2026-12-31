@@ -1,0 +1,46 @@
+# 13 - What goes wrong without a journal (journal OFF only).
+# Three classic inconsistencies, each produced by a single power failure in the
+# middle of one operation, then diagnosed and repaired by fsck.
+[nojournal] mount
+[nojournal] mkdir /docs /other
+[nojournal] write /docs/a.txt alpha
+[nojournal] write /docs/b.txt bravo
+[nojournal] umount
+[nojournal] snapshot clean
+[nojournal] echo === 1. orphan: creating a file, power fails before the directory entry is written ===
+[nojournal] mount
+[nojournal] crash after 4
+[nojournal] write /docs/c.txt charlie
+[nojournal] mount
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck code ORPHAN
+[nojournal] restore clean
+[nojournal] echo === 2. dangling entry + leak: removing a file, power fails before the directory entry is removed ===
+[nojournal] mount
+[nojournal] crash after 2
+[nojournal] rm /docs/b.txt
+[nojournal] mount
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck code DIR_DANGLING
+[nojournal] expect fsck code BLOCK_LEAK
+[nojournal] restore clean
+[nojournal] echo === 3. lost file: moving a file, power fails after the old entry is gone but before the new one exists ===
+[nojournal] mount
+[nojournal] crash after 3
+[nojournal] mv /docs/a.txt /other/a.txt
+[nojournal] mount
+[nojournal] expect missing /docs/a.txt
+[nojournal] expect missing /other/a.txt
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck code ORPHAN
+[nojournal] echo --- fsck -r reconnects the lost file in /lost+found ---
+[nojournal] fsck -r
+[nojournal] mount
+[nojournal] ls /lost+found
+[nojournal] expect content /lost+found/#5 alpha
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck pristine

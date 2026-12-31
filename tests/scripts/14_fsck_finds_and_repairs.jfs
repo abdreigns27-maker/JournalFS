@@ -1,0 +1,57 @@
+# 14 - fsck on its own: it finds each kind of damage and repairs it.
+# Without a journal, power failures at different moments of one operation leave
+# different damage. Every case must be repaired to a pristine file system, and
+# the repaired file system must be fully usable afterwards.
+[nojournal] mount
+[nojournal] mkdir /docs
+[nojournal] write /docs/keep.txt keep me
+[nojournal] umount
+[nojournal] snapshot base
+[nojournal] echo === creating a file, cut after write 2: inode written but not marked in any bitmap ===
+[nojournal] mount
+[nojournal] crash after 2
+[nojournal] write /docs/new.txt fresh
+[nojournal] mount
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck code INODE_UNMARKED
+[nojournal] expect fsck code BLOCK_UNMARKED
+[nojournal] expect fsck code ORPHAN
+[nojournal] fsck -r
+[nojournal] fsck
+[nojournal] expect fsck pristine
+[nojournal] restore base
+[nojournal] echo === removing a file, cut after write 1: inode freed but bitmaps and directory not updated ===
+[nojournal] mount
+[nojournal] crash after 1
+[nojournal] rm /docs/keep.txt
+[nojournal] mount
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck code DIR_DANGLING
+[nojournal] expect fsck code INODE_LEAK
+[nojournal] expect fsck code BLOCK_LEAK
+[nojournal] fsck -r
+[nojournal] fsck
+[nojournal] expect fsck pristine
+[nojournal] echo --- after the repair the file system must work normally ---
+[nojournal] mount
+[nojournal] expect missing /docs/keep.txt
+[nojournal] write /docs/keep.txt new life
+[nojournal] expect content /docs/keep.txt new life
+[nojournal] umount
+[nojournal] fsck
+[nojournal] expect fsck pristine
+[journal] echo === with the journal the same sequence never needs a repair ===
+[journal] mount
+[journal] mkdir /docs
+[journal] write /docs/keep.txt keep me
+[journal] crash after 2
+[journal] write /docs/new.txt fresh
+[journal] mount
+[journal] crash after 1
+[journal] rm /docs/keep.txt
+[journal] mount
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

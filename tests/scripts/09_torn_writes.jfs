@@ -1,0 +1,44 @@
+# 09 - A block write is cut in half by the power failure (only some 512-byte
+# sectors reach the disk). The journal copies are protected by a checksum, so a
+# torn journal block makes the whole transaction invalid and it is discarded;
+# a torn block in the real file system is repaired by replaying the journal.
+[journal] mount
+[journal] mkdir /docs
+[journal] write /docs/a.txt original
+[journal] umount
+[journal] mount
+[journal] echo --- trace a normal write to see which of its block writes is which ---
+[journal] trace on
+[journal] write /docs/probe.txt probe
+[journal] trace off
+[journal] echo --- write #3 of the next operation is a journal copy: torn, first half only ---
+[journal] crash torn 3 11110000
+[journal] write /docs/b.txt second
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery discarded
+[journal] expect missing /docs/b.txt
+[journal] echo --- same, but only the second half of the block survives ---
+[journal] crash torn 3 00001111
+[journal] write /docs/b.txt second
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery discarded
+[journal] expect missing /docs/b.txt
+[journal] echo --- every second sector survives ---
+[journal] crash torn 4 10101010
+[journal] write /docs/b.txt second
+[journal] expect crashed
+[journal] mount
+[journal] expect missing /docs/b.txt
+[journal] echo --- a real block (after the commit) is torn: replay writes it again ---
+[journal] crash torn 8 11110000
+[journal] write /docs/c.txt third
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/c.txt third
+[journal] expect content /docs/a.txt original
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

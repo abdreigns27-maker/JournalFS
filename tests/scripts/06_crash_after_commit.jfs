@@ -1,0 +1,46 @@
+# 06 - Power fails AFTER the commit record is durable.
+# The change is guaranteed, even though the real blocks were not updated yet:
+# recovery replays the journal and the new state appears.
+[journal] mount
+[journal] mkdir /docs
+[journal] umount
+[journal] mount
+[journal] echo --- crash right after the commit record ---
+[journal] crash at journal_after_commit
+[journal] write /docs/one.txt committed but not checkpointed
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/one.txt committed but not checkpointed
+[journal] echo --- crash while the real inode blocks are being updated ---
+[journal] crash at home_after_inodes
+[journal] write /docs/two.txt second
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/two.txt second
+[journal] echo --- crash while the bitmaps are being updated ---
+[journal] crash at home_after_bitmaps
+[journal] write /docs/three.txt third
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/three.txt third
+[journal] echo --- crash while the directory blocks are being updated ---
+[journal] crash at home_after_dirs
+[journal] write /docs/four.txt fourth
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] expect content /docs/four.txt fourth
+[journal] echo --- crash after the journal superblock marked the transaction finished: nothing left to do ---
+[journal] crash at journal_after_jsb
+[journal] write /docs/five.txt fifth
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery none
+[journal] expect content /docs/five.txt fifth
+[journal] expect count /docs 5
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

@@ -1,0 +1,27 @@
+# 02 - Files that need the indirect block, appends, overwrites and a copy check.
+mount
+genfile /small.bin 1000 1
+genfile /medium.bin 40000 2
+genfile /large.bin 1000000 3
+expect size /small.bin 1000
+expect size /medium.bin 40000
+expect size /large.bin 1000000
+hash /large.bin
+echo --- the same seed must produce byte-identical files ---
+genfile /large-copy.bin 1000000 3
+expect same /large.bin /large-copy.bin
+echo --- append across block boundaries, then overwrite with a shorter file ---
+genappend /medium.bin 5000 9
+expect size /medium.bin 45000
+genfile /large.bin 2000 4
+expect size /large.bin 2000
+echo --- everything must survive a remount ---
+umount
+mount
+expect size /medium.bin 45000
+expect size /large.bin 2000
+expect size /large-copy.bin 1000000
+rm /large-copy.bin /medium.bin /large.bin /small.bin
+umount
+fsck
+expect fsck pristine

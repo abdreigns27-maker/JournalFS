@@ -1,0 +1,33 @@
+# 08 - A 100 KB file (29 blocks, uses the indirect block) is written, replaced
+# and removed with power failures at awkward moments. Because file data goes to
+# new blocks first and the metadata commits last, readers see either the whole
+# old file or the whole new file.
+[journal] mount
+[journal] genfile /big.bin 100000 11
+[journal] umount
+[journal] mount
+[journal] hash /big.bin
+[journal] echo --- replace it, power fails while the data blocks are still being written ---
+[journal] crash after 10
+[journal] genfile /big.bin 100000 12
+[journal] expect crashed
+[journal] mount
+[journal] expect size /big.bin 100000
+[journal] genfile /ref11.bin 100000 11
+[journal] expect same /big.bin /ref11.bin
+[journal] echo --- replace it, power fails right after the commit record ---
+[journal] crash at journal_after_commit
+[journal] genfile /big.bin 100000 12
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery replayed
+[journal] genfile /ref12.bin 100000 12
+[journal] expect same /big.bin /ref12.bin
+[journal] echo --- remove it with a power failure halfway through the checkpoint ---
+[journal] crash at home_after_bitmaps
+[journal] rm /big.bin
+[journal] mount
+[journal] expect missing /big.bin
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

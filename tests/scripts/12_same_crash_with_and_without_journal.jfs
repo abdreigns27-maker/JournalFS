@@ -1,0 +1,32 @@
+# 12 - The very same power failure, with and without the journal.
+# Creating a file takes five block writes. We cut the power after the fourth.
+# Without the journal the new inode and its data are on disk but no directory
+# points at them (an orphan). With the journal the file is simply not there.
+mount
+mkdir /docs
+write /docs/a.txt first
+umount
+mount
+echo --- cut the power after 4 block writes of the next operation ---
+crash after 4
+write /docs/b.txt second
+expect crashed
+mount
+umount
+fsck
+[nojournal] expect fsck dirty
+[nojournal] expect fsck code ORPHAN
+[journal] expect fsck pristine
+[journal] mount
+[journal] expect missing /docs/b.txt
+[journal] expect content /docs/a.txt first
+[journal] umount
+[nojournal] echo --- without the journal, fsck -r has to repair the damage ---
+[nojournal] fsck -r
+[nojournal] fsck
+[nojournal] expect fsck pristine
+[nojournal] mount
+[nojournal] expect exists /lost+found/#5
+[nojournal] expect content /lost+found/#5 second
+[nojournal] expect missing /docs/b.txt
+[nojournal] umount

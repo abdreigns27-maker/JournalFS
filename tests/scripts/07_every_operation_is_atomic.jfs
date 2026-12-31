@@ -1,0 +1,68 @@
+# 07 - Every kind of operation is all-or-nothing.
+# For each operation the power fails once before the commit record (old state
+# must remain) and once after it (new state must appear).
+[journal] mount
+[journal] mkdir /d /e
+[journal] write /d/f.txt original
+[journal] write /d/g.txt to be removed
+[journal] umount
+[journal] mount
+[journal] echo === mkdir ===
+[journal] crash at journal_after_data
+[journal] mkdir /d/new
+[journal] mount
+[journal] expect missing /d/new
+[journal] crash at journal_after_commit
+[journal] mkdir /d/new
+[journal] mount
+[journal] expect exists /d/new
+[journal] echo === append ===
+[journal] crash at journal_after_data
+[journal] append /d/f.txt +more
+[journal] mount
+[journal] expect content /d/f.txt original
+[journal] crash at journal_after_commit
+[journal] append /d/f.txt +more
+[journal] mount
+[journal] expect content /d/f.txt original+more
+[journal] echo === overwrite ===
+[journal] crash at journal_after_data
+[journal] write /d/f.txt replaced
+[journal] mount
+[journal] expect content /d/f.txt original+more
+[journal] crash at journal_after_commit
+[journal] write /d/f.txt replaced
+[journal] mount
+[journal] expect content /d/f.txt replaced
+[journal] echo === rename ===
+[journal] crash at journal_after_data
+[journal] mv /d/f.txt /e/f.txt
+[journal] mount
+[journal] expect exists /d/f.txt
+[journal] expect missing /e/f.txt
+[journal] crash at journal_after_commit
+[journal] mv /d/f.txt /e/f.txt
+[journal] mount
+[journal] expect missing /d/f.txt
+[journal] expect content /e/f.txt replaced
+[journal] echo === remove file ===
+[journal] crash at journal_after_data
+[journal] rm /d/g.txt
+[journal] mount
+[journal] expect content /d/g.txt to be removed
+[journal] crash at journal_after_commit
+[journal] rm /d/g.txt
+[journal] mount
+[journal] expect missing /d/g.txt
+[journal] echo === remove directory ===
+[journal] crash at journal_after_data
+[journal] rmdir /d/new
+[journal] mount
+[journal] expect exists /d/new
+[journal] crash at journal_after_commit
+[journal] rmdir /d/new
+[journal] mount
+[journal] expect missing /d/new
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

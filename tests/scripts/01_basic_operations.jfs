@@ -1,0 +1,27 @@
+# 01 - Everyday operations work the same with and without the journal.
+# Creates a small tree, edits it, renames and deletes things, remounts and
+# checks that everything is still there and that fsck finds nothing wrong.
+mount
+mkdir /docs /docs/sub /tmp
+write /docs/hello.txt Hello, JournalFS!
+append /docs/hello.txt \nSecond line.
+touch /docs/empty.txt
+write /docs/sub/note.txt a note in a sub-directory
+mv /docs/sub/note.txt /docs/note-renamed.txt
+mv /docs/sub /tmp/sub-moved
+rm /docs/empty.txt
+expect content /docs/hello.txt Hello, JournalFS!\nSecond line.
+expect missing /docs/empty.txt
+expect exists /tmp/sub-moved
+expect count /docs 2
+echo --- unmount cleanly, mount again: nothing may have changed ---
+umount
+mount
+expect recovery clean
+expect content /docs/note-renamed.txt a note in a sub-directory
+expect count /docs 2
+rmdir /tmp/sub-moved
+rm /docs/note-renamed.txt
+umount
+fsck
+expect fsck pristine

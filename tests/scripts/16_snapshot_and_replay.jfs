@@ -1,0 +1,81 @@
+# 16 - Snapshots make crash experiments repeatable: the same disk contents are
+# restored and the same operation is cut at different points. Overwriting a
+# file takes 8 block writes: 1 data block, then the journal (descriptor, 2
+# block copies, commit record), then the real blocks and the journal superblock.
+# With the journal every cut gives the old or the new content, and the outcome
+# flips exactly when the commit record (write 5) reaches the disk.
+[journal] mount
+[journal] mkdir /docs
+[journal] write /docs/a.txt before
+[journal] umount
+[journal] snapshot start
+[journal] echo === power cut after 0 of the 8 writes (commit record not durable yet: OLD) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 0
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt before
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 1 of the 8 writes (commit record not durable yet: OLD) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 1
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt before
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 3 of the 8 writes (commit record not durable yet: OLD) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 3
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt before
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 4 of the 8 writes (commit record not durable yet: OLD) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 4
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt before
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 5 of the 8 writes (commit record durable: NEW) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 5
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt after
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 6 of the 8 writes (commit record durable: NEW) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 6
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt after
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
+[journal] echo === power cut after 7 of the 8 writes (commit record durable: NEW) ===
+[journal] restore start
+[journal] mount
+[journal] crash after 7
+[journal] write /docs/a.txt after
+[journal] mount
+[journal] expect content /docs/a.txt after
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine

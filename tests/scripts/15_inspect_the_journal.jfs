@@ -1,0 +1,22 @@
+# 15 - Looking inside: the journal contents before and after recovery.
+# 'jdump' decodes the journal on the unmounted disk: the descriptor (which
+# blocks), the commit record (valid or not) and the checkpoint position.
+[journal] mount
+[journal] mkdir /docs
+[journal] umount
+[journal] mount
+[journal] crash at journal_after_commit
+[journal] write /docs/a.txt inspect me
+[journal] expect crashed
+[journal] echo --- the power is off; this is what the disk contains ---
+[journal] jdump
+[journal] mount
+[journal] expect recovery replayed
+[journal] umount
+[journal] echo --- after recovery the transaction counts as checkpointed ---
+[journal] jdump
+[journal] info
+[journal] mount
+[journal] journal
+[journal] stats
+[journal] expect content /docs/a.txt inspect me

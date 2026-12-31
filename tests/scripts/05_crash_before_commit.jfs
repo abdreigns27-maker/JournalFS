@@ -1,0 +1,32 @@
+# 05 - Power fails BEFORE the commit record reaches the disk.
+# The transaction never became durable, so recovery must throw it away and the
+# file system must show exactly the old state - not a half-created file.
+[journal] mount
+[journal] mkdir /docs
+[journal] write /docs/a.txt first file
+[journal] umount
+[journal] mount
+[journal] echo --- crash after the descriptor block was written ---
+[journal] crash at journal_after_desc
+[journal] write /docs/b.txt second file
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery discarded
+[journal] expect missing /docs/b.txt
+[journal] expect content /docs/a.txt first file
+[journal] echo --- crash after the journal copies of the blocks are durable, but before the commit record ---
+[journal] crash at journal_after_data
+[journal] write /docs/b.txt second file
+[journal] expect crashed
+[journal] mount
+[journal] expect recovery discarded
+[journal] expect missing /docs/b.txt
+[journal] echo --- the discarded transaction must never come back, and the next write must work ---
+[journal] write /docs/b.txt second file
+[journal] umount
+[journal] mount
+[journal] expect recovery clean
+[journal] expect content /docs/b.txt second file
+[journal] umount
+[journal] fsck
+[journal] expect fsck pristine
